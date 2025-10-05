@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iraqueños veamos las cuadrillas de San Martín</title>
+  <style>
+    :root {
+      --rojo: #c62828;
+      --blanco: #f5f5f5;
+      --amarillo: #fbc02d;
+      --negro: #212121;
+      --gris-claro: #f0f0f0;
+      --texto-principal: #222;
+      --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --azul: #1565c0;
+      --verde: #2e7d32;
+      --naranja: #ef6c00;
+      --fondo-intro: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 50%, #fff3e0 100%);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--fuente);
+      background: var(--gris-claro);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--rojo);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      background: linear-gradient(to right, #fdd835, #ff7043, #ef5350);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .introduccion {
+      max-width: 900px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      text-align: justify;
+      color: #333;
+      background: var(--fondo-intro);
+      padding: 25px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .imagen-cuadrillas {
+      max-width: 900px;
+      margin: 30px auto 50px;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .imagen-cuadrilla {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      margin: 10px auto 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .grupo {
+      border-radius: 16px;
+      margin-bottom: 30px;
+      padding: 25px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grupo:hover {
+      transform: translateY(-5px);
+    }
+
+    .color-bar {
+      flex-shrink: 0;
+      width: 12px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .contenido {
+      flex: 1 1 0;
+      min-width: 280px;
+    }
+
+    .titulo {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-label {
+      font-weight: 600;
+      font-style: italic;
+      color: var(--naranja);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    /* === COLORES Y EFECTOS DE CADA CUADRILLA === */
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+      50% { box-shadow: 0 0 25px rgba(255,255,255,0.9); }
+      100% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    }
+
+    .galanes {
+      background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+      color: #111;
+      border: 3px solid #ddd;
+      animation: glow-white 3s infinite;
+    }
+
+    .moros {
+      background: linear-gradient(135deg, #fff59d 0%, #fbc02d 100%);
+      color: #333;
+      border: 3px solid #fdd835;
+      animation: glow-yellow 3s infinite;
+    }
+
+    .guahibos {
+      background: linear-gradient(135deg, #ef9a9a 0%, #c62828 100%);
+      color: #fff;
+      border: 3px solid #ff5252;
+      animation: glow-red 3s infinite;
+    }
+
+    .cachaceros {
+      background: linear-gradient(135deg, #000000 0%, #212121 100%);
+      color: #fff;
+      border: 3px solid #ffffff;
+      animation: glow-black 3s infinite;
+    }
+
+    @keyframes glow-white {
+      0%,100% { box-shadow: 0 0 10px #fff; }
+      50% { box-shadow: 0 0 25px #fff; }
+    }
+
+    @keyframes glow-yellow {
+      0%,100% { box-shadow: 0 0 10px #ffeb3b; }
+      50% { box-shadow: 0 0 25px #fdd835; }
+    }
+
+    @keyframes glow-red {
+      0%,100% { box-shadow: 0 0 10px #ff5252; }
+      50% { box-shadow: 0 0 25px #ff1744; }
+    }
+
+    @keyframes glow-black {
+      0%,100% { box-shadow: 0 0 10px #ffffff; }
+      50% { box-shadow: 0 0 25px #e0e0e0; }
+    }
+
+    /* ===== SECCIÓN DE LOS JUEGOS (SIN CAMBIOS) ===== */
+    .juegos {
+      background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 50%, #fffde7 100%);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+      padding: 40px 25px;
+      max-width: 950px;
+      margin: 50px auto;
+      color: #333;
+    }
+    .juegos h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--rojo);
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #fff, 3px 3px 6px rgba(0,0,0,0.2);
+    }
+    .juegos p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: justify;
+      color: #333;
+    }
+    .juegos hr {
+      border: none;
+      height: 3px;
+      background: linear-gradient(to right, var(--rojo), var(--amarillo), var(--verde), var(--azul));
+      margin: 30px 0;
+      border-radius: 3px;
+    }
+    .juegos strong {
+      color: var(--naranja);
+    }
+    .juegos .numero {
+      font-weight: 700;
+      color: var(--azul);
+      font-size: 1.2rem;
+    }
+    .juegos .duracion {
+      background: var(--amarillo);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #000;
+      text-align: center;
+      margin: 25px 0;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+    }
+    .juegos .final {
+      background: var(--verde);
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-top: 30px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
+    }
+
+    @media (max-width: 600px) {
+      .grupo {
+        flex-direction: column;
+      }
+      .color-bar {
+        width: 100%;
+        height: 6px;
+        border-radius: 0;
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+      .juegos h2 {
+        font-size: 1.6rem;
+      }
+    }
+    /* === SECCIÓN DE ACCESORIOS CON COLORES REPRESENTATIVOS === */
+    .accesorios {
+      background: linear-gradient(135deg, #fff8e1 0%, #ffe082 40%, #ffcc80 100%);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      padding: 50px 30px;
+      max-width: 950px;
+      margin: 60px auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .accesorios::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.4), transparent 60%);
+      pointer-events: none;
+    }
+    
+    .accesorios h2 {
+      color: var(--rojo);
+      text-transform: uppercase;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+    }
+    
+    .accesorios p {
+      font-size: 1.1rem;
+      color: #222;
+      max-width: 800px;
+      margin: 0 auto 35px;
+      line-height: 1.8;
+    }
+    
+    .galeria-accesorios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    
+    .galeria-accesorios figure {
+      margin: 0;
+      text-align: center;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .galeria-accesorios figure:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    
+    /* === Estilos individuales por cuadrilla === */
+    .guahibo-item {
+      background: linear-gradient(135deg, #ff8a80 0%, #d32f2f 100%);
+      border: 3px solid #ffebee;
+    }
+    
+    .cachacero-item {
+      background: linear-gradient(135deg, #000000 0%, #424242 100%);
+      border: 3px solid #ffffff;
+    }
+    
+    .galeria-accesorios img {
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      border-bottom: 3px solid rgba(255,255,255,0.3);
+    }
+    
+    .galeria-accesorios figcaption {
+      padding: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+    
+    /* Ajuste responsive */
+    @media (max-width: 600px) {
+      .accesorios h2 {
+        font-size: 1.6rem;
+      }
+      .galeria-accesorios img {
+        max-width: 100%;
+      }
+    }
+    /* === SECCIÓN FINAL: CONCLUSIÓN Y CRÉDITOS === */
+    .conclusion {
+      background: linear-gradient(135deg, #ff7043 0%, #ffca28 50%, #fff59d 100%);
+      color: #222;
+      text-align: center;
+      padding: 70px 25px;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -6px 25px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .conclusion::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.4), transparent 70%);
+      pointer-events: none;
+    }
+    
+    .texto-conclusion h2 {
+      font-size: 2.2rem;
+      color: #b71c1c;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+    
+    .texto-conclusion p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      color: #2c2c2c;
+      font-weight: 500;
+    }
+    
+    .creditos {
+      background: rgba(255,255,255,0.8);
+      border-radius: 15px;
+      display: inline-block;
+      padding: 25px 40px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: glow 3s infinite alternate;
+    }
+    
+    .creditos h3 {
+      color: #d32f2f;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .creditos ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .creditos li {
+      font-size: 1.05rem;
+      color: #333;
+      margin: 5px 0;
+      font-weight: 600;
+    }
+    
+    /* Efecto de brillo animado */
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,193,7,0.4);
+      }
+      to {
+        box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 35px rgba(255,87,34,0.6);
+      }
+    }
+    
+    /* Adaptación para móviles */
+    @media (max-width: 600px) {
+      .texto-conclusion h2 {
+        font-size: 1.8rem;
+      }
+      .texto-conclusion p {
+        font-size: 1rem;
+      }
+      .creditos {
+        padding: 20px;
+      }
+    }
+    
+    
+    
+    
+  </style>
+</head>
+<body>
+  <h1>Iraqueños veamos las cuadrillas de San Martín</h1>
+
+  <div class="introduccion">
+    <p>Las Cuadrillas de San Martín, una tradición emblemática del municipio de San Martín, en el departamento del Meta (Colombia), consisten en una serie de diez juegos ecuestres que ponen a prueba la destreza y habilidades de los jinetes llaneros. Esta celebración gira en torno a la participación de cuatro cuadrillas, integradas cada una por doce jinetes y tres suplentes. Cada grupo representa un personaje o comunidad distintiva: Galanes, Moros, Guahibos y Cachaceros.</p>
+    <p>Esta manifestación cultural, que combina elementos de competencia, representación simbólica y tradición oral, se ha realizado casi sin interrupciones desde el año 1735, lo que la convierte en una de las expresiones festivas más antiguas del país.</p>
+  </div>
+
+  <img src="https://i.imgur.com/3mkUgm3.jpeg" alt="Cuadrillas de San Martín a caballo" class="imagen-cuadrillas" />
+
+  <!-- GALANES -->
+  <section class="grupo galanes" aria-labelledby="galanes-title">
+    <div class="color-bar" style="background: var(--blanco); border: 1px solid #ccc;" aria-hidden="true"></div>
+    <div class="contenido">
+      <h2 id="galanes-title" class="titulo">Galanes o españoles <span class="color-label">(Blanco - Valentía)</span></h2>
+      <img src="https://i.imgur.com/t3oDFiL.jpeg" alt="Cuadrilla de los Galanes" class="imagen-cuadrilla" />
+      <p>Representan a los conquistadores. Montan caballos blancos, moros o tordillos. Visten pantalón blanco, polainas y casaca negras, botas, y sombrero blanco de ala ancha. Como armas llevan espada y florete.</p>
+      <p>Su vestimenta, originalmente para representar al Rey de España, ha sido modificada con un casco de guerrero español, usado tras completar los 12 ajuares.</p>
+    </div>
+  </section>
+
+  <!-- MOROS -->
+  <section class="grupo moros" aria-labelledby="moros-title">
+    <div class="color-bar" style="background: var(--amarillo);" aria-hidden="true"></div>
+    <div class="contenido">
+      <h2 id="moros-title" class="titulo">Moros o árabes <span class="color-label">(Amarillo - Fe)</span></h2>
+      <img src="https://i.imgur.com/n0e4pFs.jpeg" alt="Cuadrilla de los Moros" class="imagen-cuadrilla" />
+      <p>Representan a los guerreros sarracenos que ocuparon la península Ibérica por siete siglos. Montan caballos bayos, amarillos o isabelos.</p>
+      <p>Visten trajes a la usanza de Oriente Medio: tocados de turbante blanco, cimitarra al cinto, babuchas orientales, pantalón rosa y casaca amarilla.</p>
+    </div>
+  </section>
+
+  <!-- GUAHIBOS -->
+  <section class="grupo guahibos" aria-labelledby="guahibos-title">
+    <div class="color-bar" style="background: var(--rojo);" aria-hidden="true"></div>
+    <div class="contenido">
+      <h2 id="guahibos-title" class="titulo">Guahibos o indios <span class="color-label">(Rojo - Algarabía)</span></h2>
+      <img src="https://i.imgur.com/09b5iF8.jpeg" alt="Cuadrilla de los Guahibos" class="imagen-cuadrilla" />
+      <p>Representan a los aborígenes indígenas que habitaban el territorio americano antes de la conquista. Montan caballos alzaos, melados o castaños y se visten con elementos naturales, simbolizando su creencia en la naturaleza como Dios antes de la llegada de los conquistadores.</p>
+      <p>Usan pantalón negro, una franela rosada con estampado rojo y lunares, collares con dientes de tigre, león y caimán, y un tocado de plumas de pavo real que renuevan anualmente. Pintan su rostro con achiote, y portan flechas como arma.</p>
+    </div>
+  </section>
+
+  <!-- CACHACEROS -->
+  <section class="grupo cachaceros" aria-labelledby="cachaceros-title">
+    <div class="color-bar" style="background: var(--negro);" aria-hidden="true"></div>
+    <div class="contenido">
+      <h2 id="cachaceros-title" class="titulo">Cachaceros o negros <span class="color-label">(Negro - Rebeldía)</span></h2>
+      <img src="https://i.imgur.com/cxGDXvZ.jpeg" alt="Cuadrilla de los Cachaceros" class="imagen-cuadrilla" />
+      <p>Representan a los africanos, aunque en la zona no hubo asiento de esclavismo. Montan caballos negros o zainos y van muy adornados, con máscaras rituales hechas con piel de animales que nunca se repiten ni modifican.</p>
+      <p>Su cuerpo se oscurece con carbón molido y miel, y usan pieles, calaveras, partes de animales, cortezas de árbol y fibras naturales para sus adornos.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE LOS JUEGOS (SIN CAMBIOS) -->
+  <section class="juegos">
+    <h2>Los Juegos: Tradición, Color y Adrenalina en los Llanos</h2>
+    <p>Las cuadrillas traen consigo diez juegos llenos de acción, donde la guerra y la confrontación son solo el inicio de un camino que termina en la paz, el trabajo en equipo y el orgullo por una región llanera vibrante, rica en cultura y con una historia que se vive con fuerza a través de la música, los trajes y el espíritu folclórico.</p>
+    <p>En esta puesta en escena, los Moros (como antes se llamaba a los árabes) y los Guahibos (representando a los llaneros), se unen como un solo bando. Enfrente, los Galanes (los españoles) hacen equipo con los Cachaceros (los negros). Así arranca una batalla simbólica llena de coreografías ecuestres y coloridas representaciones.</p>
+    <p>Todo comienza al mediodía, cuando por las principales calles del municipio desfilan las cuatro cuadrillas, cada una con 12 jinetes bien montados. Van rumbo al escenario principal: la Plaza de las Cuadrillas, mientras miles de espectadores, pintados de negro con aceite quemado y melaza, se agolpan a los lados para ver el espectáculo.</p>
+    <p>Aquí te contamos cómo es cada uno de estos juegos:</p>
+    <hr>
+    <p><span class="numero">1. El Saludo</span></p>
+    <p>¡Arranque con estilo! Las cuadrillas entran a la plaza formando un gran arco. Luego giran hacia el centro y, con solemnidad, rinden homenaje al patrono del pueblo, San Martín de Tours. Es la manera de pedir permiso y bendición para lo que viene.</p>
+    <hr>
+    <p><span class="numero">2. El Desafío (Las Guerrillas)</span></p>
+    <p>¡Empieza la acción! Este es un combate simbólico a pie. Se enfrentan Galanes vs Moros y Guahibos vs Cachaceros. Aunque nadie se hace daño, la intensidad es real. Es un juego de estrategia, energía y tradición.</p>
+    <hr>
+    <p><span class="numero">3. Las Oes</span></p>
+    <p>Aquí las cuadrillas se mueven formando grandes círculos, como si dibujaran la letra “O” en la plaza. Cada grupo entra por su lado derecho, da la vuelta y termina donde empezó. ¡Una coreografía que se ve brutal desde arriba!</p>
+    <hr>
+    <p><span class="numero">4. El Peine</span></p>
+    <p>Avanzan de frente: Moros y Galanes, Guahibos y Cachaceros. Se cruzan en el centro, uno por fuera del otro, formando una figura parecida a un peine. Es un juego de precisión y ritmo, hasta que cada quien regresa a su esquina.</p>
+    <hr>
+    <p><span class="numero">5. Medias Plazas</span></p>
+    <p>¡Movimiento en diagonal! Todos avanzan al centro, giran a la derecha y se dirigen a otra esquina. Este patrón se repite hasta que cada cuadrilla pasa por todas las esquinas y el centro. Luego vuelven a su “ranchería”.</p>
+    <hr>
+    <p><span class="numero">6. El Caracol</span></p>
+    <p>Los equipos avanzan hacia el territorio contrario. Cuando están cerca, entran y dibujan un óvalo en la plaza, que se cierra donde empezaron. Cada cuadrilla hace cuatro caracoles antes de regresar a su punto de partida. Visualmente es uno de los más impactantes.</p>
+    <hr>
+    <p><span class="numero">7. Alcancías</span></p>
+    <p>¡El caos ordenado! Aquí se prueba la verdadera destreza de los jinetes. Todo comienza con los Moros invadiendo a los Galanes, quienes responden. Se forma una cadena de persecuciones entre aliados y rivales, girando por toda la plaza hasta que todos vuelven a sus rancherías. Puro frenesí con técnica.</p>
+    <hr>
+    <p><span class="numero">8. Culebra</span></p>
+    <p>Este juego es el símbolo de la paz y la unión. Los miembros de cada cuadrilla se mezclan con sus antiguos “enemigos”, formando una figura parecida a una culebra coral, llena de colores y movimiento. Es uno de los momentos más emocionantes por su mensaje de reconciliación.</p>
+    <hr>
+    <p><span class="numero">9. Paseo</span></p>
+    <p>Las cuadrillas se dividen en dos grupos de seis. Cada uno toma dirección opuesta, dando la vuelta completa a la plaza. Es un recorrido elegante y vistoso, como un desfile de caballos con flow llanero.</p>
+    <hr>
+    <p><span class="numero">10. Despedida</span></p>
+    <p>El cierre perfecto. Se repite el juego del saludo, pero esta vez para dar gracias al público y al santo patrono. Las cuadrillas rodean la plaza por última vez, cerrando el evento con orgullo y emoción.</p>
+    <hr>
+    <div class="duracion">
+      🕒 Duración del Show<br>
+      Todo el espectáculo de juegos dura entre cuatro y cinco horas, desde el primer saludo hasta la última despedida. Y no falta el toque explosivo: los juegos pirotécnicos marcan el inicio y el final de cada etapa, acompañando el ritmo de la fiesta y encendiendo aún más los ánimos.
+    </div>
+    <div class="final">
+      ¡Vívelo! Más que un evento, es una fiesta que une historia, cultura y adrenalina. Las Cuadrillas no solo muestran quiénes fuimos, sino cómo podemos estar unidos con respeto y tradición.
+    </div>
+  </section>
+</body>
+
+
+
+
+
+
+
+<!-- SECCIÓN: DESEMPOLVA TUS ACCESORIOS -->
+<section class="accesorios">
+  <h2>Desempolva tus accesorios</h2>
+  <p>
+    Por lo general, cada año los espectadores usan vestuario o accesorios representativos de cada cuadrilla. 
+    Las cuadrillas más representativas son las de los <strong>Guahibos</strong> y los <strong>Cachaceros</strong>, 
+    cuyos colores, símbolos y detalles reflejan el orgullo llanero en cada celebración.
+  </p>
+
+  <div class="galeria-accesorios">
+    <figure class="guahibo-item">
+      <img src="https://i.imgur.com/LKwXhtf.jpeg" alt="Camisa representativa de los Guahibos">
+      <figcaption>Camisa tradicional de los Guahibos</figcaption>
+    </figure>
+    <figure class="cachacero-item">
+      <img src="https://i.imgur.com/oAgjxpj.jpeg" alt="Collares tradicionales de los Cachaceros">
+      <figcaption>Collares típicos de los Cachaceros</figcaption>
+    </figure>
+  </div>
+  
+</section>
+
+
+<!-- SECCIÓN FINAL: CONCLUSIÓN Y CRÉDITOS -->
+<section class="conclusion">
+  <div class="texto-conclusion">
+    <h2>Conclusión</h2>
+    <p>
+      En conclusión, las <strong>Cuadrillas de San Martín de los Llanos</strong> son mucho más que una fiesta:
+      son un grito de identidad llanera, un baile entre la historia y la tradición, siglos de cultura, valentía y orgullo.
+      En cada jinete, en cada color y en cada caballo, vive el espíritu de un pueblo que no olvida su origen
+      y cabalga con fuerza hacia el futuro.
+    </p>
+  </div>
+
+  <div class="creditos">
+    <h3>Creadores de la página</h3>
+    <ul>
+      <li>Jose Santiago Paez Reyes</li>
+      <li>Mayra Alejandra Rojas Briñez</li>
+      <li>Danna Lucia Zapata Silva</li>
+      <li>Isabella Velazco Ariza</li>
+      <li>Paula Andrea Rincon Gil</li>
+    </ul>
+  </div>
+</section>
